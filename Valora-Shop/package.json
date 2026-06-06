@@ -1,0 +1,20 @@
+{
+  "name": "valora-shop",
+  "version": "1.0.0",
+  "description": "VALORA E-Commerce Shop - Static Website",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [
+    "valora",
+    "shop",
+    "static"
+  ],
+  "author": "VALORA",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
