@@ -1,0 +1,280 @@
+/* ============================================================
+   VALORA · Edition Noir — Design-System
+   Basis aus Baukasten #00, erweitert für einen mehrseitigen Shop.
+   Farben: Creme · Dunkelgrün · Mattes Gold (Quiet Luxury)
+   ============================================================ */
+
+:root{
+  --vlr-bg:#0E1A14; --vlr-bg2:#13241B; --vlr-panel:#16271E; --vlr-panel2:#1B2F24;
+  --vlr-gold:#C9A45C; --vlr-gold-soft:#E0C58A; --vlr-gold-deep:#A8853F;
+  --vlr-cream:#F3ECDD; --vlr-muted:#9DB0A4; --vlr-line:#2A4035; --vlr-ink:#EAF0EA;
+  --vlr-serif:'Cormorant Garamond',Georgia,serif;
+  --vlr-sans:'Outfit',-apple-system,system-ui,sans-serif;
+  --vlr-maxw:1140px; --vlr-radius:16px;
+  --vlr-nav-h:66px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:96px;}
+body{
+  margin:0;
+  font-family:var(--vlr-sans);
+  font-weight:300;
+  line-height:1.62;
+  color:var(--vlr-ink);
+  background:
+    radial-gradient(1100px 560px at 82% -8%,rgba(201,164,92,.10),transparent 60%),
+    radial-gradient(900px 500px at 10% 110%,rgba(201,164,92,.06),transparent 60%),
+    var(--vlr-bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+h1,h2,h3,h4{font-family:var(--vlr-serif);font-weight:500;line-height:1.04;letter-spacing:.005em;margin:0;color:var(--vlr-cream);}
+p{margin:0;}
+
+/* ---------- Layout ---------- */
+.vlr-wrap{max-width:var(--vlr-maxw);margin:0 auto;padding:0 22px;}
+.vlr-section{padding:78px 0;}
+.vlr-center{text-align:center;}
+.vlr-eyebrow{font-family:var(--vlr-sans);font-weight:500;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--vlr-gold);}
+.vlr-h2{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:.3em 0;}
+.vlr-lead{color:var(--vlr-muted);font-size:18px;line-height:1.66;font-weight:300;}
+.vlr-divider{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--vlr-gold),transparent);margin:22px auto;}
+
+/* ---------- Buttons ---------- */
+.vlr-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--vlr-sans);font-weight:500;font-size:15px;letter-spacing:.02em;padding:15px 30px;border-radius:4px;border:none;cursor:pointer;text-decoration:none;
+  background:linear-gradient(135deg,var(--vlr-gold-soft),var(--vlr-gold) 55%,var(--vlr-gold-deep));color:#1a1308;
+  box-shadow:0 12px 30px -12px rgba(201,164,92,.7),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .2s,filter .2s;}
+.vlr-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 40px -14px rgba(201,164,92,.85);}
+.vlr-btn .arr{transition:transform .2s;}.vlr-btn:hover .arr{transform:translateX(4px);}
+.vlr-btn-outline{background:transparent;color:var(--vlr-gold-soft);border:1px solid var(--vlr-gold);box-shadow:none;}
+.vlr-btn-outline:hover{background:rgba(201,164,92,.12);}
+
+/* ---------- Atoms ---------- */
+.vlr-stars{color:var(--vlr-gold);letter-spacing:3px;}
+.vlr-card{background:linear-gradient(180deg,var(--vlr-panel2),var(--vlr-panel));border:1px solid var(--vlr-line);border-radius:var(--vlr-radius);padding:28px;}
+.vlr-card a{text-decoration:none;}
+.vlr-tag{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:400;color:var(--vlr-muted);}
+.vlr-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 13px;border-radius:999px;background:linear-gradient(135deg,var(--vlr-gold-soft),var(--vlr-gold-deep));color:#1a1308;}
+.vlr-price{font-family:var(--vlr-serif);font-size:34px;font-weight:500;color:var(--vlr-cream);}
+.vlr-price-old{color:var(--vlr-muted);text-decoration:line-through;font-size:18px;margin-left:8px;}
+
+/* ---------- Glänzendes 3D-Cover ---------- */
+.vlr-book{position:relative;width:194px;height:282px;flex-shrink:0;border-radius:2px 6px 6px 2px;overflow:hidden;
+  background:linear-gradient(155deg,#1f3a2c 0%,#16291f 50%,#0f1f16 100%);border:1px solid rgba(201,164,92,.4);
+  box-shadow:inset 11px 0 18px -12px rgba(0,0,0,.85),inset 2px 0 0 rgba(201,164,92,.25),5px 5px 0 -1px #122019,9px 9px 0 -2px #0e1a13,13px 13px 0 -3px #0a140f,24px 30px 52px -16px rgba(0,0,0,.85);
+  transform:perspective(1500px) rotateY(-13deg);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 22px 42px;text-align:center;color:var(--vlr-gold-soft);}
+.vlr-book::after{content:"";position:absolute;top:-40%;left:-30%;width:55%;height:180%;transform:rotate(20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);pointer-events:none;}
+.vlr-book:hover{transform:perspective(1500px) rotateY(-4deg) translateY(-5px);}
+.vlr-book .spine{position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05));}
+.vlr-book .mono{font-family:var(--vlr-serif);font-size:34px;line-height:1;color:var(--vlr-gold);text-shadow:0 1px 8px rgba(201,164,92,.4);}
+.vlr-book .brand{font-family:var(--vlr-sans);font-size:9px;letter-spacing:.46em;margin-top:6px;color:var(--vlr-gold-deep);}
+.vlr-book .b-rule{width:34px;height:1px;background:var(--vlr-gold);margin:16px 0;opacity:.7;}
+.vlr-book .b-title{font-family:var(--vlr-serif);font-size:17px;line-height:1.18;letter-spacing:.04em;text-transform:uppercase;color:var(--vlr-cream);}
+.vlr-book .b-label{position:absolute;bottom:16px;font-size:8.5px;letter-spacing:.34em;color:var(--vlr-muted);text-transform:uppercase;}
+.vlr-book.sm{width:126px;height:184px;padding:20px 14px 28px;}
+.vlr-book.sm .mono{font-size:22px;}.vlr-book.sm .brand{font-size:7px;letter-spacing:.34em;}
+.vlr-book.sm .b-rule{margin:10px 0;width:22px;}.vlr-book.sm .b-title{font-size:11px;}
+.vlr-book.sm .b-label{font-size:6.5px;bottom:10px;}
+
+/* ---------- Header / Navigation ---------- */
+.vlr-announce{background:linear-gradient(90deg,#0a130e,#16271e 50%,#0a130e);border-bottom:1px solid var(--vlr-line);color:var(--vlr-cream);font-size:14px;}
+.vlr-announce-inner{max-width:var(--vlr-maxw);margin:0 auto;padding:10px 22px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;}
+.vlr-announce .acc{color:var(--vlr-gold-soft);font-weight:500;}
+.vlr-announce .vlr-countdown{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.08em;color:var(--vlr-gold);background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.35);padding:3px 12px;border-radius:4px;}
+.vlr-announce a{color:var(--vlr-gold-soft);text-decoration:none;border-bottom:1px solid var(--vlr-gold-soft);font-weight:500;}
+
+.vlr-nav{position:sticky;top:0;z-index:7000;background:rgba(14,26,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s;}
+.vlr-nav.scrolled{background:rgba(10,19,14,.94);border-bottom-color:var(--vlr-line);box-shadow:0 10px 30px -22px rgba(0,0,0,.9);}
+.vlr-nav-inner{max-width:var(--vlr-maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.vlr-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.vlr-logo .lm{font-family:var(--vlr-serif);font-size:26px;line-height:1;color:var(--vlr-gold);}
+.vlr-logo .lw{font-family:var(--vlr-serif);font-size:22px;letter-spacing:.34em;color:var(--vlr-cream);font-weight:500;padding-left:4px;}
+.vlr-nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0;}
+.vlr-nav-links a{text-decoration:none;color:var(--vlr-cream);font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:4px 0;transition:color .25s;}
+.vlr-nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--vlr-gold);transition:width .3s;}
+.vlr-nav-links a:hover{color:var(--vlr-gold-soft);}
+.vlr-nav-links a:hover::after,.vlr-nav-links a.active::after{width:100%;}
+.vlr-nav-cta{display:inline-flex;align-items:center;gap:8px;}
+.vlr-nav-right{display:flex;align-items:center;gap:18px;}
+.vlr-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.vlr-burger span{display:block;width:24px;height:2px;background:var(--vlr-cream);transition:.3s;}
+.vlr-nav.open .vlr-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.vlr-nav.open .vlr-burger span:nth-child(2){opacity:0;}
+.vlr-nav.open .vlr-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+@media(max-width:860px){
+  .vlr-nav-links,.vlr-nav .vlr-nav-cta{display:none;}
+  .vlr-burger{display:flex;}
+  .vlr-nav.open .vlr-mobile{display:flex;}
+  .vlr-mobile{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;background:rgba(10,19,14,.98);border-bottom:1px solid var(--vlr-line);padding:14px 22px 22px;}
+  .vlr-mobile a{text-decoration:none;color:var(--vlr-cream);font-size:15px;letter-spacing:.06em;padding:13px 4px;border-bottom:1px solid var(--vlr-line);}
+  .vlr-mobile a:last-child{border-bottom:none;}
+  .vlr-mobile .vlr-btn{margin-top:12px;justify-content:center;}
+}
+@media(min-width:861px){ .vlr-mobile{display:none;} }
+
+/* ---------- Footer ---------- */
+.vlr-footer{background:#0a130e;border-top:1px solid var(--vlr-line);color:#A9BBB0;}
+.vlr-footer-inner{max-width:var(--vlr-maxw);margin:0 auto;padding:62px 22px 28px;}
+.vlr-footer-top{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;}
+.vlr-footer-brand{max-width:300px;}
+.vlr-footer-brand .fb-logo{font-family:var(--vlr-serif);font-size:28px;letter-spacing:.36em;color:var(--vlr-gold-soft);}
+.vlr-footer-brand p{margin-top:14px;color:var(--vlr-muted);font-size:15px;line-height:1.7;}
+.vlr-footer-cols{display:flex;gap:54px;flex-wrap:wrap;}
+.vlr-footer-cols h4{color:var(--vlr-gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:13px;font-family:var(--vlr-sans);font-weight:600;}
+.vlr-footer-cols a{display:block;color:#A9BBB0;text-decoration:none;font-size:14.5px;margin:8px 0;transition:color .2s;}
+.vlr-footer-cols a:hover{color:var(--vlr-gold-soft);}
+.vlr-footer-bottom{border-top:1px solid var(--vlr-line);margin-top:42px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#6f857a;font-size:13px;}
+
+/* ---------- FAQ (details) ---------- */
+.vlr-faq details{border-bottom:1px solid var(--vlr-line);padding:18px 0;}
+.vlr-faq summary{font-family:var(--vlr-serif);font-size:22px;cursor:pointer;color:var(--vlr-gold-soft);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.vlr-faq summary::-webkit-details-marker{display:none;}
+.vlr-faq summary::after{content:'+';font-family:var(--vlr-sans);font-weight:300;color:var(--vlr-gold);transition:transform .3s;font-size:26px;line-height:1;}
+.vlr-faq details[open] summary::after{transform:rotate(45deg);}
+.vlr-faq details p{color:var(--vlr-muted);margin-top:12px;font-size:15.5px;line-height:1.7;}
+
+/* ---------- Forms ---------- */
+.vlr-input,.vlr-textarea{width:100%;font-family:var(--vlr-sans);font-size:16px;font-weight:300;padding:15px 18px;border:1px solid var(--vlr-line);border-radius:6px;background:#0c1610;color:var(--vlr-cream);transition:border-color .25s,box-shadow .25s;}
+.vlr-input::placeholder,.vlr-textarea::placeholder{color:#6f857a;}
+.vlr-input:focus,.vlr-textarea:focus{outline:none;border-color:var(--vlr-gold);box-shadow:0 0 0 3px rgba(201,164,92,.15);}
+.vlr-textarea{min-height:150px;resize:vertical;line-height:1.6;}
+.vlr-label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vlr-muted);margin:0 0 8px;}
+.vlr-field{margin-bottom:20px;}
+
+/* ---------- Prose (Impressum / Datenschutz) ---------- */
+.vlr-prose{max-width:760px;margin:0 auto;color:var(--vlr-ink);font-weight:300;}
+.vlr-prose h1{font-size:clamp(32px,5vw,46px);margin-bottom:10px;}
+.vlr-prose h2{font-size:26px;color:var(--vlr-gold-soft);margin:38px 0 12px;}
+.vlr-prose h3{font-size:19px;color:var(--vlr-cream);margin:24px 0 8px;}
+.vlr-prose p{color:var(--vlr-muted);font-size:15.5px;line-height:1.8;margin:0 0 14px;}
+.vlr-prose a{color:var(--vlr-gold-soft);}
+.vlr-prose ul{color:var(--vlr-muted);font-size:15.5px;line-height:1.8;padding-left:20px;margin:0 0 14px;}
+.vlr-prose strong{color:var(--vlr-cream);font-weight:500;}
+.vlr-prose .placeholder{background:rgba(201,164,92,.12);border:1px dashed var(--vlr-gold);border-radius:4px;padding:0 6px;color:var(--vlr-gold-soft);font-family:ui-monospace,monospace;font-size:.85em;}
+
+/* ============================================================
+   Signatur & Conversion — einzigartige VALORA-Elemente
+   ============================================================ */
+
+/* ---------- Goldverlauf-Text ---------- */
+.vlr-gold-text{background:linear-gradient(100deg,var(--vlr-gold-soft),var(--vlr-gold) 48%,var(--vlr-gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+
+/* ---------- Monogramm-Siegel ---------- */
+.vlr-seal{width:66px;height:66px;border-radius:50%;border:1px solid var(--vlr-gold);display:grid;place-items:center;font-family:var(--vlr-serif);font-size:30px;color:var(--vlr-gold-soft);margin:0 auto;
+  box-shadow:0 0 0 6px rgba(201,164,92,.05),inset 0 0 20px rgba(201,164,92,.14);background:radial-gradient(circle at 50% 38%,rgba(201,164,92,.14),transparent 70%);}
+
+/* ---------- Manifest ---------- */
+.vlr-manifest{font-family:var(--vlr-serif);font-size:clamp(28px,4.4vw,46px);line-height:1.28;color:var(--vlr-cream);font-weight:400;max-width:880px;margin:0 auto;letter-spacing:.005em;}
+.vlr-manifest .ln{display:block;}
+.vlr-manifest .dim{color:var(--vlr-muted);}
+
+/* ---------- So geht's (nummerierte Schritte) ---------- */
+.vlr-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:42px;}
+.vlr-step{text-align:center;}
+.vlr-step .no{font-family:var(--vlr-serif);font-size:46px;line-height:1;color:var(--vlr-gold);opacity:.9;}
+.vlr-step h3{font-size:22px;margin:8px 0 6px;}
+.vlr-step p{color:var(--vlr-muted);font-size:15px;line-height:1.6;}
+
+/* ---------- Für wen (Audience) ---------- */
+.vlr-audience{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+.vlr-aud-col{background:linear-gradient(180deg,var(--vlr-panel2),var(--vlr-panel));border:1px solid var(--vlr-line);border-radius:var(--vlr-radius);padding:30px 28px;}
+.vlr-aud-col h3{font-size:23px;margin-bottom:10px;}
+.vlr-aud-col ul{margin:8px 0 0;padding:0;}
+.vlr-aud-col li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:var(--vlr-ink);font-size:15.5px;line-height:1.55;margin:13px 0;font-weight:300;}
+.vlr-aud-col .mk{flex-shrink:0;color:var(--vlr-gold);font-size:15px;line-height:1.5;}
+.vlr-aud-col.no .mk{color:#6f857a;}
+
+/* ---------- Zufriedenheits-Versprechen ---------- */
+.vlr-promise{max-width:760px;margin:0 auto;display:flex;gap:24px;align-items:center;background:linear-gradient(135deg,rgba(201,164,92,.10),transparent 70%);border:1px solid var(--vlr-line);border-left:3px solid var(--vlr-gold);border-radius:var(--vlr-radius);padding:26px 32px;}
+.vlr-promise .vlr-seal{margin:0;flex-shrink:0;}
+
+/* ---------- VALORA Circle — Membership-Emblem (statt Buch-Cover) ---------- */
+.vlr-circle{width:248px;height:248px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;margin:0 auto;flex-shrink:0;
+  background:radial-gradient(circle at 50% 36%,rgba(201,164,92,.20),transparent 68%),linear-gradient(180deg,var(--vlr-panel2),var(--vlr-panel));
+  border:1px solid var(--vlr-gold);box-shadow:0 0 0 9px rgba(201,164,92,.05),inset 0 0 46px rgba(201,164,92,.14),0 34px 64px -30px rgba(0,0,0,.85);}
+.vlr-circle::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(201,164,92,.42);}
+.vlr-circle .cm{font-family:var(--vlr-serif);font-size:56px;color:var(--vlr-gold-soft);line-height:1;}
+.vlr-circle .cl{margin-top:8px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--vlr-gold);}
+.vlr-circle .cd{margin-top:4px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--vlr-muted);}
+.vlr-circle .cc{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--vlr-bg);border:1px solid var(--vlr-gold);color:var(--vlr-gold-soft);font-size:12px;letter-spacing:.04em;padding:5px 14px;border-radius:999px;white-space:nowrap;}
+
+/* ---------- Produktkarten: feine Hover-Anhebung ---------- */
+.vlr-grid-products .vlr-card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s;}
+.vlr-grid-products .vlr-card:hover{transform:translateY(-6px);border-color:rgba(201,164,92,.5);box-shadow:0 30px 62px -34px rgba(201,164,92,.45);}
+
+@media(max-width:680px){
+  .vlr-steps{grid-template-columns:1fr;gap:30px;}
+  .vlr-audience{grid-template-columns:1fr;}
+}
+
+/* ---------- Sticky Warenkorb-Leiste ---------- */
+#vlr-cartbar{position:fixed;left:0;right:0;bottom:0;z-index:6500;background:rgba(14,26,20,.97);backdrop-filter:blur(8px);border-top:1px solid var(--vlr-line);box-shadow:0 -12px 34px -18px rgba(0,0,0,.9);transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+#vlr-cartbar.show{transform:none;}
+/* Live-Popups über die Sticky-Leiste heben, sobald diese erscheint (sonst verdeckt) */
+#vlr-notify{transition:bottom .35s cubic-bezier(.2,.8,.2,1);}
+#vlr-cartbar.show ~ #vlr-notify{bottom:104px!important;}
+#vlr-cartbar .inner{max-width:var(--vlr-maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+
+/* ---------- Scroll-Reveal ---------- */
+.vlr-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.vlr-reveal.visible{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  .vlr-reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+  .vlr-book{transition:none;}
+}
+
+/* ---------- Helpers ---------- */
+.vlr-grid-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:40px;}
+.vlr-split{display:flex;gap:54px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.vlr-hide-sm{}
+
+/* ---------- Mobil-Feinschliff (Quiet Luxury auch auf schmalen Screens) ---------- */
+@media(max-width:560px){
+  .vlr-wrap{padding:0 18px;}
+  .vlr-section{padding:52px 0;}
+  .vlr-hide-sm{display:none!important;}
+  .vlr-price{font-size:30px;}
+
+  /* Bücher etwas kompakter, damit sie ruhig statt wuchtig wirken */
+  .vlr-book{width:170px;height:248px;}
+
+  /* Announce-Leiste: weniger Umbrüche */
+  .vlr-announce{font-size:12.5px;}
+  .vlr-announce-inner{gap:7px 10px;padding:8px 16px;}
+
+  /* Karten + Split kompakter */
+  .vlr-card{padding:24px 20px;}
+  .vlr-split{gap:30px;}
+
+  /* Bundle-Buchstapel sicher in die Breite passen (kein Abschneiden am Rand) */
+  #bundle .vlr-split>div:first-child{transform:scale(.84);transform-origin:center;}
+
+  /* FAQ-Fragen kleiner */
+  .vlr-faq summary{font-size:19px;}
+
+  /* Versprechen + Steps gestapelt */
+  .vlr-promise{flex-direction:column;text-align:center;gap:16px;padding:26px 22px;}
+  .vlr-step .no{font-size:40px;}
+
+  /* Live-Verkaufs-Popups ausblenden: überlagern sonst Inhalt + Cartbar */
+  #vlr-notify{display:none;}
+
+  /* Sticky-Cartbar kompakt: Mini-Cover weg, enger gesetzt */
+  #vlr-cartbar .inner{padding:10px 16px;gap:10px 14px;}
+  #vlr-cartbar .inner .vlr-book{display:none;}
+
+  /* Footer ruhiger stapeln */
+  .vlr-footer-inner{padding:48px 18px 24px;}
+  .vlr-footer-top{gap:30px;}
+  .vlr-footer-cols{gap:28px 30px;}
+  /* Auf Seiten mit Sticky-Cartbar: letzte Footer-Zeile freihalten */
+  body:has(#vlr-cartbar) .vlr-footer-inner{padding-bottom:116px;}
+}
